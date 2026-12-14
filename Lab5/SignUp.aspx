@@ -15,6 +15,10 @@
     <asp:TextBox ID="TextBox6" runat="server" MaxLength="10"></asp:TextBox>
     <br />
     <br />
+    <asp:Label ID="Label10" runat="server" Text="City: "></asp:Label>
+    <asp:TextBox ID="TextBox7" runat="server"></asp:TextBox>
+    <br />
+    <br />
     <asp:Label ID="Label9" runat="server" Text="Gender: "></asp:Label>
     <asp:RadioButton ID="RadioButton1" runat="server" GroupName="Gender" Text="Male" />
     <asp:RadioButton ID="RadioButton2" runat="server" GroupName="Gender" Text="Female" />

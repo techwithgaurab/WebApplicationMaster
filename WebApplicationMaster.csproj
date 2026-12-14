@@ -128,6 +128,9 @@
     <Content Include="Lab5\Login.aspx" />
     <Content Include="Lab5\member.aspx" />
     <Content Include="Lab5\SignUp.aspx" />
+    <Content Include="Lab5\Update_Delete.aspx" />
+    <Content Include="Lab5\userhome.aspx" />
+    <Content Include="Lab5\ViewDetails.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -272,6 +275,27 @@
     </Compile>
     <Compile Include="Lab5\SignUp.aspx.designer.cs">
       <DependentUpon>SignUp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Lab5\Update_Delete.aspx.cs">
+      <DependentUpon>Update_Delete.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Lab5\Update_Delete.aspx.designer.cs">
+      <DependentUpon>Update_Delete.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Lab5\userhome.aspx.cs">
+      <DependentUpon>userhome.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Lab5\userhome.aspx.designer.cs">
+      <DependentUpon>userhome.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Lab5\ViewDetails.aspx.cs">
+      <DependentUpon>ViewDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Lab5\ViewDetails.aspx.designer.cs">
+      <DependentUpon>ViewDetails.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Site.Master.cs">

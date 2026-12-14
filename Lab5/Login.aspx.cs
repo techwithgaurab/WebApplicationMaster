@@ -36,9 +36,13 @@ namespace WebApplicationMaster.Lab5
                 {
                     Response.Redirect("admin.aspx");
                 }
-                else
+                else if (type == "member")
                 {
                     Response.Redirect("member.aspx");
+                }
+                else
+                {
+                    Response.Redirect("userhome.aspx");
                 }
             }
         }

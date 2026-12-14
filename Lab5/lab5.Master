@@ -116,6 +116,10 @@
                              Text="Members"
                               NavigateUrl="~/Lab5/member.aspx" />
 
+                        <asp:MenuItem
+                             Text="View Details"
+                             NavigateUrl="~/Lab5/ViewDetails.aspx" />
+
                     </Items>
 
                     <StaticMenuItemStyle
