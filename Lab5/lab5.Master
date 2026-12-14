@@ -1,0 +1,144 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="lab5.master.cs" Inherits="WebApplicationMaster.Lab5.lab5" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>
+        <asp:ContentPlaceHolder ID="TitleContent"
+            runat="server">
+        </asp:ContentPlaceHolder>
+    </title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            background: white;
+            min-height: 600px;
+        }
+
+        .header {
+            background: #173D65;
+            color: white;
+            padding: 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .navigation {
+            background: #2563a6;
+            padding: 12px;
+        }
+
+        .navigation a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            font-weight: bold;
+        }
+
+        .navigation a:hover {
+            background: #173D65;
+        }
+
+        .content {
+            padding: 30px;
+            min-height: 350px;
+        }
+
+        .footer {
+            background: #173D65;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="HeadContent"
+        runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <div class="container">
+
+            <!-- Website Header -->
+            <div class="header">
+                <h1>My Website</h1>
+                <p>Welcome to our website</p>
+            </div>
+
+            <!-- Navigation Menu -->
+            <div class="navigation">
+
+                <asp:Menu ID="MainMenu"
+                    runat="server"
+                    Orientation="Horizontal"
+                    ForeColor="White"
+                    StaticDisplayLevels="1">
+
+                    <Items>
+                        <asp:MenuItem
+                            Text="Home"
+                            NavigateUrl="~/Lab5/Home.aspx" />
+
+                        <asp:MenuItem
+                            Text="About"
+                            NavigateUrl="~/Lab5/About.aspx" />
+
+                        <asp:MenuItem
+                           Text="Course"
+                           NavigateUrl="~/Lab5/Course.aspx" />
+
+                        <asp:MenuItem
+                           Text="Admin"
+                           NavigateUrl="~/Lab5/admin.aspx" />  
+
+                         <asp:MenuItem
+                             Text="Login"
+                             NavigateUrl="~/Lab5/Login.aspx" />
+
+                      <asp:MenuItem
+                           Text="Sign Up"
+                           NavigateUrl="~/Lab5/SignUp.aspx" />
+                    </Items>
+
+                    <StaticMenuItemStyle
+                        HorizontalPadding="15px"
+                        VerticalPadding="8px" />
+
+                </asp:Menu>
+
+            </div>
+
+            <!-- Child Page Content -->
+            <div class="content">
+
+                <asp:ContentPlaceHolder
+                    ID="MainContent"
+                    runat="server">
+                </asp:ContentPlaceHolder>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                Copyright © 2026 My Website.
+                All Rights Reserved to Gaurab of Section A25.
+            </div>
+
+        </div>
+
+    </form>
+</body>
+</html>
