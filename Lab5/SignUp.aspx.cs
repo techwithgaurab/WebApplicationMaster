@@ -26,24 +26,26 @@ namespace WebApplicationMaster.Lab5
             }
 
             string gender = RadioButton1.Checked ? "Male" : RadioButton2.Checked ? "Female" : "Other";
+            string cs = ConfigurationManager.ConnectionStrings["WebAppA25DB"].ConnectionString;
 
-            SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["WebAppA25DB"].ConnectionString);
-            SqlCommand cmd = new SqlCommand(
-                "if not exists (select * from users where username=@u) " +
-                "insert into users(username, password, type, email, fullname, phone, gender) " +
-                "values(@u, @p, 'user', @e, @f, @ph, @g)", con);
-            cmd.Parameters.AddWithValue("@u", TextBox1.Text);
-            cmd.Parameters.AddWithValue("@p", TextBox3.Text);
-            cmd.Parameters.AddWithValue("@e", TextBox2.Text);
-            cmd.Parameters.AddWithValue("@f", TextBox5.Text);
-            cmd.Parameters.AddWithValue("@ph", TextBox6.Text);
-            cmd.Parameters.AddWithValue("@g", gender);
+            using (SqlConnection con = new SqlConnection(cs))
+            {
+                SqlCommand cmd = new SqlCommand(
+                    "if not exists (select * from users where username=@u) " +
+                    "insert into users(username, password, type, email, fullname, phone, gender) " +
+                    "values(@u, @p, 'member', @e, @f, @ph, @g)", con);
+                cmd.Parameters.AddWithValue("@u", TextBox1.Text);
+                cmd.Parameters.AddWithValue("@p", TextBox3.Text);
+                cmd.Parameters.AddWithValue("@e", TextBox2.Text);
+                cmd.Parameters.AddWithValue("@f", TextBox5.Text);
+                cmd.Parameters.AddWithValue("@ph", TextBox6.Text);
+                cmd.Parameters.AddWithValue("@g", gender);
 
-            con.Open();
-            int rows = cmd.ExecuteNonQuery();
-            con.Close();
+                con.Open();
+                int rows = cmd.ExecuteNonQuery();
 
-            Label6.Text = rows > 0 ? "Sign up successful!" : "Username already exists.";
+                Label6.Text = rows > 0 ? "Sign up successful!" : "Username already exists.";
+            }
         }
 
         protected void Button2_Click(object sender, EventArgs e)

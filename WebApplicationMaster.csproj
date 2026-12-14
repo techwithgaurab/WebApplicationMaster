@@ -126,6 +126,7 @@
     <Content Include="Lab5\Course.aspx" />
     <Content Include="Lab5\Home.aspx" />
     <Content Include="Lab5\Login.aspx" />
+    <Content Include="Lab5\member.aspx" />
     <Content Include="Lab5\SignUp.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
@@ -257,6 +258,13 @@
     </Compile>
     <Compile Include="Lab5\Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Lab5\member.aspx.cs">
+      <DependentUpon>member.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Lab5\member.aspx.designer.cs">
+      <DependentUpon>member.aspx</DependentUpon>
     </Compile>
     <Compile Include="Lab5\SignUp.aspx.cs">
       <DependentUpon>SignUp.aspx</DependentUpon>

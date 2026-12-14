@@ -1,11 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace WebApplicationMaster.Lab5
 {
@@ -13,45 +8,37 @@ namespace WebApplicationMaster.Lab5
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
         }
 
         protected void Button1_Click(object sender, EventArgs e)
         {
-            string username = TextBox1.Text;
-            string password = TextBox2.Text;
+            string cs = ConfigurationManager.ConnectionStrings["WebAppA25DB"].ConnectionString;
 
-            string connectionString = ConfigurationManager.ConnectionStrings["WebAppA25DB"].ConnectionString;
-            const string query = "SELECT Type FROM dbo.Users WHERE Username = @Username AND Password = @Password";
-
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            using (SqlCommand command = new SqlCommand(query, connection))
+            using (SqlConnection con = new SqlConnection(cs))
             {
-                // Parameters prevent SQL injection
-                command.Parameters.AddWithValue("@Username", username);
-                command.Parameters.AddWithValue("@Password", password);
+                SqlCommand cmd = new SqlCommand("select type from users where username=@u and password=@p", con);
+                cmd.Parameters.AddWithValue("@u", TextBox1.Text);
+                cmd.Parameters.AddWithValue("@p", TextBox2.Text);
 
-                connection.Open();
-                object userType = command.ExecuteScalar();
+                con.Open();
+                string type = (string)cmd.ExecuteScalar();
 
-                if (userType != null)
+                if (type == null)
                 {
-                    Session["Username"] = username;
-                    Session["UserType"] = userType.ToString();
-                    Session["type"] = userType.ToString();   // used by admin.aspx
+                    Label4.Text = "Invalid username or password";
+                    return;
+                }
 
-                    if (userType.ToString() == "admin")
-                    {
-                        Response.Redirect("admin.aspx");
-                    }
+                Session["Username"] = TextBox1.Text;
+                Session["type"] = type;
 
-                    Label4.ForeColor = System.Drawing.Color.Green;
-                    Label4.Text = "Login successful. Welcome, " + username + "!";
+                if (type == "admin")
+                {
+                    Response.Redirect("admin.aspx");
                 }
                 else
                 {
-                    Label4.ForeColor = System.Drawing.Color.Red;
-                    Label4.Text = "Invalid username or password";
+                    Response.Redirect("member.aspx");
                 }
             }
         }
